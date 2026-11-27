@@ -2,8 +2,8 @@ import type { NextRequest } from "next/server";
 import { updateSession } from "./lib/supabase/middleware";
 
 const ROOT_DOMAINS = new Set([
-  "libaasonline.com",
-  "www.libaasonline.com",
+  "libaasonline.store",
+  "www.libaasonline.store",
   "libaasonline.netlify.app",
 ]);
 const LOCALHOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
@@ -52,6 +52,10 @@ function resolveTenantSlug(hostname: string): string | null {
 
   if (hostname.endsWith(".libaasonline.com")) {
     return hostname.slice(0, -".libaasonline.com".length) || null;
+  }
+
+  if (hostname.endsWith(".libaasonline.store")) {
+    return hostname.slice(0, -".libaasonline.store".length) || null;
   }
 
   if (hostname.endsWith(".libaasonline.netlify.app")) {
