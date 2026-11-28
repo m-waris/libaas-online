@@ -27,7 +27,7 @@ Use this map to locate implementation. For route behavior, see [API and workflow
 - `components/storefront/`: tenant-aware shell/header, mobile catalog filter sheet, interactive product gallery, cart context/views with responsive item/summary layout, variant selector, and checkout form.
 - `lib/cloudinary-image.ts`: Cloudinary delivery URL transformations for optimized catalog crops and product detail images; leaves other HTTPS image sources untouched.
 - `lib/format-currency.ts`: shared customer-facing PKR formatter.
-- `components/owner/`: login form, shared store-branded admin shell, product/inventory table with create/edit/variant dialogs, and order-management dashboard.
+- `components/owner/`: root store-owner portal slug lookup and host navigation, tenant login form, shared store-branded admin shell, product/inventory table with create/edit/variant dialogs, and order-management dashboard.
 - `components/admin/store-create-dialog.tsx`: platform admin store creation dialog with editable slug autofill.
 - `app/api/owner/product-images/route.ts`: validates tenant-owner access, signs bounded WebP uploads to Cloudinary, and writes image records through the authenticated Supabase client.
 - `components/ui/`: once-only reveal and fine-pointer tilt primitives, a shared light-stroke Lucide icon wrapper, and the app-wide success/error/info toast provider; CSS-only theme, glow, and responsive treatments remain in `app/globals.css`.

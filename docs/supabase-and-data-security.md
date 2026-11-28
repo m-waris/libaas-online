@@ -34,7 +34,7 @@ The current order statuses and exact constraints/defaults are in [`supabase/migr
 - Owners can read and manage their own store's orders and line items.
 - Customers cannot read other customers' order data and must use the checkout RPC to create orders and line items.
 
-The hardening migration removes direct client `INSERT` access to orders and order items. Anonymous checkout must go through `create_order_with_items`, which calculates authoritative price and stock in one database transaction. Storefront reads use `public.storefront_stores`, a view exposing only `id`, `slug`, `name`, `logo_url`, and `theme_config`; direct access to the base `stores` table is owner-scoped for authenticated sessions.
+The hardening migration removes direct client `INSERT` access to orders and order items. Anonymous checkout must go through `create_order_with_items`, which calculates authoritative price and stock in one database transaction. Storefront reads and root store-owner slug validation use `public.storefront_stores`, a view exposing only `id`, `slug`, `name`, `logo_url`, and `theme_config`; disabled stores are excluded. Direct access to the base `stores` table is owner-scoped for authenticated sessions.
 
 Always inspect the exact policy and helper when changing access. `store_slug` or a product/order ID supplied by a browser is not authorization. Keep ownership checks in RLS or trusted server/database logic.
 

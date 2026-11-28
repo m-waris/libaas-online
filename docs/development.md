@@ -44,7 +44,7 @@ Defined in [`package.json`](../package.json):
 
 The Cloudflare CLI package currently requires Node.js `^22.23.0 || ^24.22.0 || ^26.12.0`; use a supported Node version for Cloudflare CLI commands. Configure the app's environment variables and secrets in the Cloudflare Worker environment before deploying. Keep secret values server-side and out of Git.
 
-Cloudflare initialization does not deploy the app or move the production site. Netlify remains the production host until a Cloudflare Worker deployment is configured, checked, and deliberately switched over. GitHub-based continuous deployment and Cloudflare credentials are separate setup steps.
+Production is served by the `libaas-online` Cloudflare Worker. Cloudflare Workers Builds is connected to the GitHub repository on `main`, so pushes to `main` trigger Cloudflare builds and deployments. The former Netlify project is paused and its Git repository is disconnected.
 
 Do not run verification commands unless the user asks for verification. When asked, choose the narrowest command that covers the change.
 

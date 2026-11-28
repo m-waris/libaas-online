@@ -29,7 +29,7 @@ Server pages load the current store and pass store/product data into client comp
 - `components/admin/root-login-panel.tsx`: switches between the root store-owner portal and admin sign-in, with a link back to the public landing page.
 - `components/admin/store-create-dialog.tsx`: opens from the platform stores card, auto-fills an editable slug from the store name, and collects owner email and phone for server-side provisioning.
 - `components/owner/login-form.tsx`: Supabase Auth sign-in form with tenant/store context.
-- `components/owner/store-owner-portal-link.tsx`: collects a store slug on the root login page and sends the browser to that store host before sign-in.
+- `components/owner/store-owner-portal-link.tsx`: checks the submitted slug against the public active-store view on the root login page, shows an error for unknown/unavailable stores, and sends valid stores to their host before sign-in.
 - `components/owner/owner-dashboard-shell.tsx`: shared store-branded dashboard navbar with flat section links, active underline, and integrated sign-out action.
 - `components/ui/reveal.tsx`: optional once-only intersection reveal for nonessential marketing content; the server-rendered content remains visible when JavaScript or motion support is unavailable.
 - `components/ui/tilt-card.tsx`: small pointer-driven perspective treatment, active only for fine hover pointers with reduced motion off; touch and reduced-motion layouts stay flat.
@@ -44,7 +44,7 @@ Root `/login` uses a distinct owner/admin mode switch and a centered desktop spl
 ## Current UI conventions
 
 - Tailwind CSS utility classes are used directly in components; global design tokens and shared shell styles live in `app/globals.css`.
-- Root-domain visitors see the public platform landing page; its login page supports platform admin sign-in and routes store owners to their store host. Authenticated admins see the platform overview; tenant visitors see the catalog and authenticated owners see their store overview.
+- Root-domain visitors see the public platform landing page; its login page supports platform admin sign-in and verifies a store slug before routing store owners to `<slug>.libaasonline.store` on production. Unknown or unavailable slugs show an error and stay on the login page. Authenticated admins see the platform overview; tenant visitors see the catalog and authenticated owners see their store overview.
 - Cart state is read from `localStorage` after hydration, then persisted, so server-rendered cart counts start consistently and existing carts are not overwritten during hydration.
 - Storefront and owner prices use the shared `Rs 4,500` PKR format without decimals.
 - The cart presents item rows beside a COD subtotal summary, stacking the summary below items on mobile.

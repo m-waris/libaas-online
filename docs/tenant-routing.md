@@ -10,6 +10,8 @@ Tenant routing selects a store from the incoming hostname. The implementation is
 4. A hostname ending in `.localhost`, `.libaasonline.com`, `.libaasonline.store`, or `.libaasonline.netlify.app` resolves to the prefix as the tenant slug.
 5. The proxy passes `x-store-slug` and `x-tenant-mode` as request headers and calls `lib/supabase/middleware.ts` to refresh the Supabase session and propagate updated cookies. Modes currently include `override`, `subdomain`, `root-domain`, and `none`.
 
+The root `/login` store-owner portal sends a submitted slug to `<slug>.libaasonline.store/login` when opened at either `libaasonline.store` or `www.libaasonline.store`. This is the production tenant domain after the Cloudflare migration.
+
 The proxy matcher excludes Next static assets, Next image optimization, and the favicon.
 
 ## Reading tenant context
