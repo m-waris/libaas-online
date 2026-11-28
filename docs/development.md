@@ -33,6 +33,18 @@ Defined in [`package.json`](../package.json):
 - `npm run lint`: run ESLint.
 - `npm run format`: format repository files with Prettier.
 - `npm run format:check`: check formatting.
+- `npm run dev:vinext`: start the Cloudflare/Vinext development server on port 3001.
+- `npm run build:vinext`: build the Cloudflare Worker and static assets.
+- `npm run start:vinext`: preview the built Worker locally.
+- `npm run deploy:vinext`: build and deploy the Worker through Cloudflare.
+
+## Cloudflare hosting
+
+`vite.config.ts` configures Next.js compatibility through vinext and Cloudflare's Vite plugin. `cloudflare.config.ts` defines the `libaas-online` Worker and its static asset binding. Build-time prerendering is not enabled, so tenant pages render per request and can use the request host, cookies, and tenant data. No data cache is configured, and image delivery remains with Cloudinary.
+
+The Cloudflare CLI package currently requires Node.js `^22.23.0 || ^24.22.0 || ^26.12.0`; use a supported Node version for Cloudflare CLI commands. Configure the app's environment variables and secrets in the Cloudflare Worker environment before deploying. Keep secret values server-side and out of Git.
+
+Cloudflare initialization does not deploy the app or move the production site. Netlify remains the production host until a Cloudflare Worker deployment is configured, checked, and deliberately switched over. GitHub-based continuous deployment and Cloudflare credentials are separate setup steps.
 
 Do not run verification commands unless the user asks for verification. When asked, choose the narrowest command that covers the change.
 
