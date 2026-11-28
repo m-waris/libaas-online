@@ -46,7 +46,7 @@ Because this function bypasses ordinary caller RLS as a security-definer routine
 
 Store creation is provisioned by `scripts/create-store.mjs`. The hardening migration removes direct owner store-insert policy, and local Supabase config disables signup. Apply the same signup restriction in the hosted project's Auth settings; repository config does not change an already hosted project's Auth configuration.
 
-Platform admin store creation and edits use [`lib/supabase/admin.ts`](../lib/supabase/admin.ts), which is server-only and requires `SUPABASE_SERVICE_ROLE_KEY`. Admin authentication uses an HttpOnly signed cookie derived from the server-only `ADMIN_PASSWORD`; do not expose either secret through `NEXT_PUBLIC_*` variables. The session refresh checks the owner's tenant on every request; a disabled owner is signed out and redirected to the disabled-store login notice. A later login attempt is also rejected with that message.
+Platform admin store creation and edits use [`lib/supabase/admin.ts`](../lib/supabase/admin.ts), which is server-only and requires `SUPABASE_SERVICE_ROLE_KEY`. Store phone numbers are held in `stores.phone` (migration `20261127150000_store_phone.sql`). Store onboarding sends generated passwords through Resend using server-only `RESEND_API_KEY` and `RESEND_FROM_EMAIL`; keep those values out of browser code. Admin authentication uses an HttpOnly signed cookie derived from the server-only `ADMIN_PASSWORD`; do not expose either secret through `NEXT_PUBLIC_*` variables. The session refresh checks the owner's tenant on every request; a disabled owner is signed out and redirected to the disabled-store login notice. A later login attempt is also rejected with that message.
 
 ## Migration workflow
 

@@ -4,7 +4,7 @@
 
 Libaas Online is a multi-tenant e-commerce application for small businesses. Each business has a storefront addressed by a store slug on a subdomain (for example, `rifah.libaasonline.store`). The Next.js app serves storefront and owner experiences from one codebase; Supabase provides authentication, PostgreSQL, and row-level access policies.
 
-The current implemented customer flow is: browse a store catalog, view a product, select a variant, keep items in a browser cart, and submit an order. Store owners can sign in and create products and variants. Store onboarding is available through a CLI script.
+The current implemented customer flow is: browse a store catalog, view a product, select a variant, keep items in a browser cart, and submit an order. Store owners can sign in and create products and variants. Store onboarding is available through the admin dashboard and a CLI script.
 
 ## High-level request and data flow
 
@@ -25,7 +25,7 @@ The current implemented customer flow is: browse a store catalog, view a product
 | Supabase clients and data access | [`lib/`](lib/)                                                                                                                                             | Browser/server clients, session helper, storefront queries, shared types                                                |
 | Tenant resolution                | [`proxy.ts`](proxy.ts)                                                                                                                                     | Hostname-to-store-slug resolution and tenant headers                                                                    |
 | Database                         | [`supabase/migrations/`](supabase/migrations/)                                                                                                             | Tables, indexes, RLS policies, checkout RPC                                                                             |
-| Store onboarding                 | [`scripts/create-store.mjs`](scripts/create-store.mjs)                                                                                                     | Creates an owner account and store using a server-side service key                                                      |
+| Store onboarding                 | [`scripts/create-store.mjs`](scripts/create-store.mjs), [`app/dashboard/stores/page.tsx`](app/dashboard/stores/page.tsx)                                     | Creates an owner account and store using a server-side service key; dashboard emails generated temporary credentials    |
 | Platform administration          | [`app/dashboard/stores/page.tsx`](app/dashboard/stores/page.tsx), [`app/admin/actions.ts`](app/admin/actions.ts), [`lib/admin-auth.ts`](lib/admin-auth.ts) | Admin login, store provisioning, and store enable/disable controls                                                      |
 | Focused documentation            | [`docs/README.md`](docs/README.md)                                                                                                                         | Guide index for task-specific details                                                                                   |
 | Agent workflow                   | [`AGENTS.md`](AGENTS.md), scoped `AGENTS.md` files, [`docs/agent-workflow.md`](docs/agent-workflow.md)                                                     | Progressive task routing and documentation-maintenance rules                                                            |

@@ -27,6 +27,7 @@ Server pages load the current store and pass store/product data into client comp
 ## Owner components
 
 - `components/admin/root-login-panel.tsx`: switches between the root store-owner portal and admin sign-in, with a link back to the public landing page.
+- `components/admin/store-create-dialog.tsx`: opens from the platform stores card, auto-fills an editable slug from the store name, and collects owner email and phone for server-side provisioning.
 - `components/owner/login-form.tsx`: Supabase Auth sign-in form with tenant/store context.
 - `components/owner/store-owner-portal-link.tsx`: collects a store slug on the root login page and sends the browser to that store host before sign-in.
 - `components/owner/owner-dashboard-shell.tsx`: shared store-branded dashboard navbar with flat section links, active underline, and integrated sign-out action.

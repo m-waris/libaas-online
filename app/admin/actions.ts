@@ -1,5 +1,6 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import {
@@ -8,6 +9,7 @@ import {
   signOutAdmin,
 } from "../../lib/admin-auth";
 import { createAdminClient } from "../../lib/supabase/admin";
+import { emailTemplates } from "../../lib/email-templates";
 
 export async function adminLogin(formData: FormData) {
   const ok = await signInAdmin(
@@ -32,16 +34,21 @@ export async function createStore(formData: FormData) {
   const email = String(formData.get("email") ?? "")
     .trim()
     .toLowerCase();
-  const password = String(formData.get("password") ?? "");
+  const phone = String(formData.get("phone") ?? "").trim();
   if (
     !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(slug) ||
     slug.length < 2 ||
     !name ||
-    !email ||
-    password.length < 8
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    !phone ||
+    phone.length > 40
   ) {
     redirect("/dashboard/stores?error=invalid");
   }
+  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
+    redirect("/dashboard/stores?error=email-config");
+  }
+  const password = randomBytes(24).toString("base64url");
   const admin = createAdminClient();
   const { data, error } = await admin.auth.admin.createUser({
     email,
@@ -53,10 +60,42 @@ export async function createStore(formData: FormData) {
   if (error || !data.user) redirect("/dashboard/stores?error=owner");
   const { error: storeError } = await admin
     .from("stores")
-    .insert({ slug, name, owner_id: data.user.id });
+    .insert({ slug, name, phone, owner_id: data.user.id });
   if (storeError) {
     await admin.auth.admin.deleteUser(data.user.id);
     redirect("/dashboard/stores?error=store");
+  }
+  const appUrl = (process.env.APP_BASE_URL || process.env.NEXT_PUBLIC_APP_URL || "https://libaasonline.store").replace(/\/$/, "");
+  const storeUrl = `https://${slug}.libaasonline.store`;
+  const emailContent = emailTemplates.newStore({
+    storeName: name,
+    storeUrl,
+    loginUrl: `${appUrl}/login`,
+    email,
+    temporaryPassword: password,
+  });
+  let emailSent = false;
+  try {
+    const emailResponse = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: process.env.RESEND_FROM_EMAIL,
+      to: [email],
+      ...emailContent,
+    }),
+    });
+    emailSent = emailResponse.ok;
+  } catch {
+    emailSent = false;
+  }
+  if (!emailSent) {
+    await admin.from("stores").delete().eq("owner_id", data.user.id);
+    await admin.auth.admin.deleteUser(data.user.id);
+    redirect("/dashboard/stores?error=email");
   }
   revalidatePath("/dashboard/stores");
   redirect("/dashboard/stores?created=1");

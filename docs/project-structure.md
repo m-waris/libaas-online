@@ -23,10 +23,12 @@ Use this map to locate implementation. For route behavior, see [API and workflow
 
 ## Shared code
 
+- `lib/email-templates.ts`: shared branded transactional email layout and templates for store creation, order booking, and store disabling.
 - `components/storefront/`: tenant-aware shell/header, mobile catalog filter sheet, interactive product gallery, cart context/views with responsive item/summary layout, variant selector, and checkout form.
 - `lib/cloudinary-image.ts`: Cloudinary delivery URL transformations for optimized catalog crops and product detail images; leaves other HTTPS image sources untouched.
 - `lib/format-currency.ts`: shared customer-facing PKR formatter.
 - `components/owner/`: login form, shared store-branded admin shell, product/inventory table with create/edit/variant dialogs, and order-management dashboard.
+- `components/admin/store-create-dialog.tsx`: platform admin store creation dialog with editable slug autofill.
 - `app/api/owner/product-images/route.ts`: validates tenant-owner access, signs bounded WebP uploads to Cloudinary, and writes image records through the authenticated Supabase client.
 - `components/ui/`: once-only reveal and fine-pointer tilt primitives, a shared light-stroke Lucide icon wrapper, and the app-wide success/error/info toast provider; CSS-only theme, glow, and responsive treatments remain in `app/globals.css`.
 - `lib/queries/index.ts`: public storefront store/product queries and their result types.
@@ -39,6 +41,7 @@ Use this map to locate implementation. For route behavior, see [API and workflow
 - `scripts/create-store.mjs`: command-line store/owner bootstrap.
 - `app/admin/actions.ts`, `lib/admin-auth.ts`, `lib/supabase/admin.ts`: server-side admin auth and privileged store operations.
 - `supabase/migrations/`: schema, policies, and checkout RPC migrations.
+- `supabase/migrations/20261127150000_store_phone.sql`: store owner contact phone field.
 
 ## Where changes usually belong
 
